@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="en" class="loading">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>MIDNIGHT ATLAS — Happy Birthday, Ronil</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23070b18'/%3E%3Cpath d='M32 8 L37 27 L56 32 L37 37 L32 56 L27 37 L8 32 L27 27 Z' fill='%23f4c76b'/%3E%3Ccircle cx='32' cy='32' r='5' fill='%23fff6dc'/%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;0,9..144,700;1,9..144,400&family=JetBrains+Mono:wght@400;500;700&family=Space+Grotesk:wght@400;500;600;700&family=Yellowtail&display=swap" rel="stylesheet" />
+  <script type="module" crossorigin src="./assets/index-BPtA7Bfl.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/index-B-I4TmN6.css">
+</head>
+<body>
+  <!-- Fullscreen 3D WebGL2 Canvas -->
+  <canvas id="stage" aria-label="Interactive 3D Birthday World for Ronil"></canvas>
+
+  <!-- Subtle Beat-Synced Vignette Flash & Film Overlay -->
+  <div id="screen-fx" aria-hidden="true"></div>
+
+  <!-- Tactile Embossed Intro Gala Ticket / Preloader Overlay -->
+  <div id="intro-overlay" role="dialog" aria-modal="true" aria-labelledby="intro-title">
+    <div class="ticket-shell">
+      <div class="ticket-edge-notch left"></div>
+      <div class="ticket-edge-notch right"></div>
+
+      <div class="ticket-top-strip">
+        <span class="mono-tag">EDITION NO. 1231 · MIDNIGHT ARCHIPELAGO</span>
+        <span class="mono-tag gold">ADMIT ONE · VIP</span>
+      </div>
+
+      <div class="ticket-body">
+        <div class="orb-wrap" aria-hidden="true">
+          <canvas id="orb-loader" width="140" height="140"></canvas>
+          <span id="load-pct" class="mono-tag">0%</span>
+        </div>
+
+        <p class="eyebrow">A 3D Interactive Memory World by Prasham &amp; Puja</p>
+        <h1 id="intro-title">Happy Birthday, <span class="script-accent">Ronil</span></h1>
+        <p class="intro-sub">
+          Seven glowing realms from <strong>2019 to 2026</strong> — from Mt. Rainier trails and Cabo waves to the Front-Seat Mobile HQ, Puget ferries, Safari arches, and midnight fireworks.
+        </p>
+
+        <div class="ticket-meta-grid">
+          <div>
+            <span class="meta-label">SOUNDTRACK</span>
+            <span class="meta-val">DJ Ronil Live Mixes</span>
+          </div>
+          <div>
+            <span class="meta-label">DATE</span>
+            <span class="meta-val">Dec 31 · Midnight</span>
+          </div>
+          <div>
+            <span class="meta-label">ARCHIVE</span>
+            <span class="meta-val">21 Real Memories</span>
+          </div>
+          <div>
+            <span class="meta-label">HIDDEN QUEST</span>
+            <span class="meta-val">7 Compass Stars</span>
+          </div>
+        </div>
+
+        <div class="intro-actions">
+          <button id="btn-launch" class="btn-primary" disabled>
+            <span class="btn-dot"></span>
+            <span id="btn-launch-label">WARMING UP 3D WORLD...</span>
+          </button>
+          <button id="btn-launch-silent" class="btn-ghost" disabled>
+            Enter Without Audio
+          </button>
+        </div>
+
+        <p class="intro-hints">
+          <span>Scroll or scrub timeline</span> · <span>Drag to look around</span> · <span>Click any photo or 3D landmark</span> · <span>Click sky for fireworks</span>
+        </p>
+      </div>
+
+      <div class="ticket-stub">
+        <span>BOARDING GATE: BELLEVUE → THE WORLD</span>
+        <span>SEATS: RONIL · PUJA · PRASHAM</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Live Floating Cinema HUD -->
+  <div id="hud" class="hud-hidden">
+    <!-- Top Bar -->
+    <header class="hud-top">
+      <div class="chapter-pill" id="chapter-pill">
+        <div class="chapter-row">
+          <span class="chapter-num" id="hud-chapter-num">00</span>
+          <span class="chapter-year" id="hud-chapter-year">DEC 31</span>
+          <span class="chapter-sep">·</span>
+          <span class="chapter-name" id="hud-chapter-name">MIDNIGHT PAVILION</span>
+        </div>
+        <div class="chapter-sub" id="hud-chapter-sub">Where Every New Year Begins With You</div>
+      </div>
+
+      <div class="hud-controls">
+        <div class="mode-switch" role="group" aria-label="Navigation Mode">
+          <button id="btn-mode-cruise" class="mode-btn active" title="Smooth Auto-Cruise (P to pause)">
+            <span class="pulse-dot"></span>Cruise
+          </button>
+          <button id="btn-mode-explore" class="mode-btn" title="Free-Fly WASD + Drag Explore">
+            Explore
+          </button>
+        </div>
+
+        <button id="btn-gallery" class="hud-btn" title="Open All 21 Memories (G)">
+          Gallery <span class="badge">21</span>
+        </button>
+        <button id="btn-letter" class="hud-btn accent" title="Read Birthday Letter (L)">
+          Birthday Card
+        </button>
+        <button id="btn-mute" class="hud-btn icon-only" title="Toggle DJ Ronil Audio (M)" aria-label="Toggle Sound">
+          🔊
+        </button>
+      </div>
+    </header>
+
+    <!-- Free-Fly Control Hint (shown only in Explore mode) -->
+    <div id="explore-hint" class="explore-hint hidden">
+      <span><strong>WASD / Arrows</strong> Fly</span>
+      <span><strong>Q / E</strong> Up / Down</span>
+      <span><strong>Drag</strong> Look Around</span>
+      <span><strong>Shift</strong> Boost</span>
+      <span><strong>Click</strong> Interact / Fireworks</span>
+    </div>
+
+    <!-- Interactive Diegetic Stamp Toast (yanylevin signature!) -->
+    <div id="stamp-toast" class="stamp-toast" aria-live="polite">
+      <div class="stamp-kicker" id="stamp-kicker">ACHIEVEMENT UNLOCKED</div>
+      <div class="stamp-title" id="stamp-title">HAPPY BIRTHDAY RONIL</div>
+      <div class="stamp-body" id="stamp-body">Click any photo frame or landmark to explore!</div>
+    </div>
+
+    <!-- Hover Target Tooltip -->
+    <div id="hover-tag" class="hover-tag" aria-hidden="true">
+      <span class="hover-tag-kicker" id="hover-kicker">MEMORY</span>
+      <span class="hover-tag-title" id="hover-title">Click to Inspect</span>
+    </div>
+
+    <!-- Bottom Signature #toy Interactive Dock + Timeline Scrubber -->
+    <footer class="hud-bottom" id="toy">
+      <div class="timeline-bar">
+        <button id="btn-play-pause" class="play-btn" title="Play / Pause Auto-Cruise (P)" aria-label="Play or Pause Cruise">
+          ⏸
+        </button>
+
+        <div class="chapter-stops" id="chapter-stops" role="tablist" aria-label="Jump to Chapter">
+          <!-- Populated dynamically from REALMS -->
+        </div>
+
+        <div class="scrubber-wrap">
+          <input id="timeline-scrubber" type="range" min="0" max="1000" value="0" step="1" aria-label="Timeline Position" />
+          <div class="scrubber-fill" id="scrubber-fill"></div>
+        </div>
+      </div>
+
+      <div class="toy-deck">
+        <div class="dj-deck" aria-label="DJ Ronil Mix Player">
+          <button id="btn-dj-prev" class="dj-nav-btn" title="Previous DJ Ronil Track ([)">⏮</button>
+          <div class="dj-info">
+            <div class="dj-label-row">
+              <span class="dj-badge">🎧 DJ RONIL</span>
+              <div class="dj-eq" id="dj-eq" aria-hidden="true">
+                <span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span>
+              </div>
+            </div>
+            <div class="dj-track-name" id="dj-track-name">Shape of You × Tauba Tauba</div>
+          </div>
+          <button id="btn-dj-next" class="dj-nav-btn" title="Next DJ Ronil Track (])">⏭</button>
+        </div>
+
+        <div class="toy-buttons">
+          <button id="btn-blow-candles" class="toy-btn gold" title="Blow Out Birthday Candles (B)">
+            🕯️ <span id="candle-btn-label">Blow Out Candles</span>
+          </button>
+          <button id="btn-firework" class="toy-btn" title="Launch Synchronized Firework Salvo (Space)">
+            🎆 Fireworks
+          </button>
+        </div>
+
+        <div class="odometers" aria-label="Interactive Stats">
+          <div class="odo-group" title="Collect all 7 hidden Golden Compass Stars across the realms!">
+            <span class="odo-label">STARS</span>
+            <div class="odo-dial" id="odo-stars">0/7</div>
+          </div>
+          <div class="odo-group" title="Total 3D fireworks launched tonight">
+            <span class="odo-label">FX</span>
+            <div class="odo-dial" id="odo-fireworks">000</div>
+          </div>
+        </div>
+      </div>
+    </footer>
+  </div>
+
+  <!-- Photo Memory Lightbox Modal -->
+  <div id="lightbox" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="lb-title">
+    <div class="modal-backdrop" data-close="lightbox"></div>
+    <div class="polaroid-card">
+      <button class="modal-close" data-close="lightbox" aria-label="Close">✕</button>
+      <div class="polaroid-media">
+        <img id="lb-img" src="" alt="" />
+        <button id="lb-prev" class="nav-arrow left" aria-label="Previous Memory">‹</button>
+        <button id="lb-next" class="nav-arrow right" aria-label="Next Memory">›</button>
+      </div>
+      <div class="polaroid-info">
+        <div class="polaroid-top-meta">
+          <span class="mono-tag gold" id="lb-date">2026</span>
+          <span class="mono-tag" id="lb-location">LOCATION</span>
+          <span class="mono-tag" id="lb-index">01 / 21</span>
+        </div>
+        <h2 id="lb-title">Memory Title</h2>
+        <p id="lb-caption">Caption text</p>
+        <div class="polaroid-footer">
+          <div class="people-tags" id="lb-people"></div>
+          <button id="lb-fly" class="btn-fly">✦ Fly to Monument in 3D</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Full Memory Archive Gallery Drawer/Modal -->
+  <div id="gallery-modal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="gal-heading">
+    <div class="modal-backdrop" data-close="gallery-modal"></div>
+    <div class="gallery-sheet">
+      <div class="gallery-header">
+        <div>
+          <span class="mono-tag gold">THE COMPLETE ARCHIVE · 2019–2026</span>
+          <h2 id="gal-heading">21 Family Memories</h2>
+        </div>
+        <div class="gallery-filters" id="gallery-filters">
+          <button class="filter-chip active" data-filter="all">All (21)</button>
+          <button class="filter-chip" data-filter="family">All Three</button>
+          <button class="filter-chip" data-filter="dad">Dad Spotlight</button>
+          <button class="filter-chip" data-filter="dad-son">Dad &amp; Prasham</button>
+          <button class="filter-chip" data-filter="dad-mom">Dad &amp; Puja</button>
+        </div>
+        <button class="modal-close" data-close="gallery-modal" aria-label="Close">✕</button>
+      </div>
+      <div class="gallery-grid" id="gallery-grid">
+        <!-- Populated dynamically -->
+      </div>
+    </div>
+  </div>
+
+  <!-- Tactile Embossed Birthday Letter Keepsake Modal -->
+  <div id="letter-modal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="letter-heading">
+    <div class="modal-backdrop" data-close="letter-modal"></div>
+    <div class="letter-paper">
+      <button class="modal-close dark" data-close="letter-modal" aria-label="Close">✕</button>
+      <div class="letter-seal" aria-hidden="true">★</div>
+      <p class="letter-date">DECEMBER 31 · MIDNIGHT EDITION</p>
+      <h2 id="letter-heading">Dear Dad,</h2>
+      <div class="letter-body">
+        <p>
+          Happy Birthday!! Every single year, the whole world counts down to midnight — and for us, it’s always meant celebrating <strong>you</strong>.
+        </p>
+        <p>
+          Looking back across these past years — snow days below Mt. Rainier, mini-golf battles at Circle Creek, autumn walks, orange lifejackets in Cabo, Tahoe boulders, double-scoop ice cream breaks, cheering on the Eastside Prep sidelines, running an entire company from the front seat of the Acura, dropping fire mashups as <strong>DJ Ronil</strong>, Washington ferries, midnight birthday brownies, elephants on Safari, and blue skies over Amsterdam — the best part of every single adventure has always been sharing it with you.
+        </p>
+        <p>
+          Thank you for your endless energy, your humor, your curiosity, and for always showing up for Mom and me in every way that matters. Here’s to another year of big horizons, steep trails, warm laughs, and unforgettable memories together.
+        </p>
+      </div>
+      <div class="letter-signoff">
+        <span>With all our love,</span>
+        <span class="letter-signature">Prasham &amp; Puja</span>
+      </div>
+      <div class="letter-actions">
+        <button id="btn-letter-finale" class="btn-primary">
+          🎆 Launch Grand Birthday Finale
+        </button>
+      </div>
+    </div>
+  </div>
+
+</body>
+</html>
